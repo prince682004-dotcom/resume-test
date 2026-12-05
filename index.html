@@ -4,9 +4,7 @@
 <title>Prince — M.Sc. Mathematics, IIT Bombay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
-
 :root{--bg:#F8FAFC;--bg2:#EEF2F7;--ink:#0F172A;--mut:#475569;--card:rgba(255,255,255,.7);--line:rgba(15,23,42,.12);--acc:#0284C7;--hero:#0F172A;--heroink:#F8FAFC;--grid:rgba(2,132,199,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F172A;--bg2:#1E293B;--ink:#F8FAFC;--mut:#94A3B8;--card:rgba(30,41,59,.6);--line:rgba(248,250,252,.12);--acc:#38BDF8;--grid:rgba(56,189,248,.07)}}
 :root[data-theme="dark"]{--bg:#0F172A;--bg2:#1E293B;--ink:#F8FAFC;--mut:#94A3B8;--card:rgba(30,41,59,.6);--line:rgba(248,250,252,.12);--acc:#38BDF8;--grid:rgba(56,189,248,.07)}
@@ -73,13 +71,24 @@ footer{text-align:center;padding:30px;color:var(--mut);font-size:13px;border-top
 @media(max-width:820px){#hero .wrap{grid-template-columns:1fr}.bento .a,.bento .b{grid-column:span 6}.links{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media print{@page{margin:14mm}body{background:#fff;color:#000;font-size:11pt}nav,#mesh,.tag,.portrait svg,.btn,.copy,form,.tabs,footer{display:none!important}#hero{background:#fff;color:#000;padding:0}#hero h1,.sub,.obj,.hc,.hc a{color:#000}.badge{color:#000;border-color:#000}.card,.hc{box-shadow:none;background:#fff;border:1px solid #ccc;backdrop-filter:none}.reveal{opacity:1;transform:none}section{padding:14px 0;break-inside:avoid}.pic{display:none}.portrait{display:none}#hero .wrap{display:block}.course.hide{display:block}}
+
+#prog{position:fixed;top:0;left:0;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#38BDF8,#FACC15);z-index:50}
+#curve{position:fixed;right:8px;top:90px;width:46px;height:calc(100vh - 130px);z-index:5;pointer-events:none}
+@media(max-width:1180px){#curve{display:none}}
+.reveal h2::after{content:"";display:block;height:3px;width:0;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--acc),#FACC15);transition:width 1s .2s}
+.reveal.in h2::after{width:72px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.reveal.in .card,.reveal.in .chip{animation:up .6s backwards}
+.reveal.in .card:nth-child(2){animation-delay:.08s}.reveal.in .card:nth-child(3){animation-delay:.16s}.reveal.in .card:nth-child(4){animation-delay:.24s}.reveal.in .card:nth-child(5){animation-delay:.32s}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.brand img{display:block}
+.links{gap:14px}
+@media print{#prog,#curve{display:none!important}}
 </style></head><body>
-<nav>
-  
-<div class="wrap"><a class="brand" href="#top" style="display:flex;align-items:center;gap:12px;">
-      <img src="WhatsApp Image 2026-11-22 at 10.23.02 PM.jpeg" alt="Prince" style="width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #38BDF8;flex-shrink:0;">
-    </a><a class="mono-logo" href="#top">Prince<i>.</i></a>
-<div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#coursework">Coursework</a><a href="#training">Training</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div>
+<div id="prog"></div>
+<svg id="curve" viewBox="-6 -10 52 620" aria-hidden="true"><path d="M20 0C42 60 42 90 20 150S-2 240 20 300S42 390 20 450S-2 540 20 600" fill="none" stroke="rgba(56,189,248,.2)" stroke-width="1.5"/><path id="cp0" d="M20 0C42 60 42 90 20 150S-2 240 20 300S42 390 20 450S-2 540 20 600" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/><circle id="cdot" r="4.5" cx="20" cy="0" fill="#FACC15"/></svg>
+<nav><div class="wrap"><a class="brand" href="#top" style="display:flex;align-items:center"><img src="WhatsApp Image 2026-11-22 at 10.23.02 PM.jpeg" alt="Prince" style="width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #38BDF8;flex-shrink:0"></a><a class="mono-logo" href="#top">Prince<i>.</i></a>
+<div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#coursework">Coursework</a><a href="#training">Training</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#visualizations">Visualizations</a><a href="#contact">Contact</a></div>
 <button class="btn ghost" onclick="window.print()">Download CV</button>
 <button class="btn tog" id="th" aria-label="Toggle theme">◐</button></div></nav>
 
@@ -90,11 +99,11 @@ footer{text-align:center;padding:30px;color:var(--mut);font-size:13px;border-top
 <div class="hc"><div>📍 Mumbai, India</div>
 <div>📞 <a href="tel:+919211863381">+91 92118 63381</a></div>
 <div>✉ <a href="mailto:25n0266@iitb.ac.in">25n0266@iitb.ac.in</a> <button class="copy" id="cp">copy</button></div></div>
-<p class="obj" id="about">M.Sc. Mathematics student at IIT Bombay with a strong interest in applied mathematics, particularly numerical analysis and ordinary and partial differential equations, backed by graduate training in real and functional analysis. Seeking a PhD position in applied mathematics.</p></div>
+<p class="obj" id="about">M.Sc. Mathematics student at IIT Bombay with a strong interest in applied mathematics, particularly numerical analysis and ordinary and partial differential equations, backed by graduate training in real and functional analysis. Seeking a PhD position in applied mathematics.</p><div class="cta"><a class="btn" href="#visualizations">Explore Visualizations</a><a class="btn ghost" href="#contact">Get in touch</a></div></div>
 <div class="portrait">
 <svg viewBox="0 0 200 200" fill="none" stroke="#38BDF8"><circle cx="100" cy="100" r="96" stroke-opacity=".5"/><circle cx="100" cy="100" r="84" stroke-opacity=".25" stroke-dasharray="2 5"/><path d="M4 100h192M100 4v192" stroke-opacity=".25"/><g stroke-opacity=".7">
 <path d="M100 4v6M100 190v6M4 100h6M190 100h6M32 32l4 4M164 164l4 4M168 32l-4 4M32 168l4-4"/></g><circle cx="100" cy="4" r="3" fill="#38BDF8"/></svg>
-<div class="pic">P<img src="profile.jpg" alt="Portrait of Prince" onerror="this.remove()"></div>
+<div class="pic">P<img src="WhatsApp Image 2026-11-22 at 10.23.02 PM.jpeg" alt="Portrait of Prince" style="object-position:center 20%" onerror="this.remove()"></div>
 <span class="tag" style="top:2%;right:-6%">∂ₜu + ∇·F(u) = 0</span>
 <span class="tag" style="bottom:6%;left:-8%;animation-delay:-2s">‖·‖<sub>ℋ</sub></span></div>
 </div></header>
@@ -130,14 +139,205 @@ footer{text-align:center;padding:30px;color:var(--mut);font-size:13px;border-top
 <div class="card"><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="1.4"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="10" ry="26" opacity=".6"/><ellipse cx="32" cy="32" rx="26" ry="26" opacity=".35"/><path d="M6 32h52" opacity=".5"/></svg><h3>Algebra &amp; Topology</h3><p>Group, ring, and field theory, Galois theory, and topological spaces.</p></div>
 </div></div></section>
 
-<section id="achievements"><div class="wrap reveal"><div class="eyebrow">Achievements</div><h2>Examinations &amp; recognition</h2>
+<section id="projects"><div class="wrap reveal"><div class="eyebrow">Research Projects</div><h2>Independent mathematical work</h2>
+<div class="two">
+<div class="card"><div class="date">Research project</div><h3>Systems of Linear Equations</h3><p style="color:var(--mut);margin:6px 0 0">A research project on systems of linear equations. <i>Summary and write-up to be added.</i></p></div>
+<div class="card"><div class="date">Research project</div><h3>Envelope of a Cubic Equation</h3><p style="color:var(--mut);margin:6px 0 0">A research project developing a new formula for the envelope of a cubic equation. <i>Summary and write-up to be added.</i></p></div>
+</div></div></section>
+
+<section id="achievements" style="background:var(--bg2)"><div class="wrap reveal"><div class="eyebrow">Achievements</div><h2>Examinations &amp; recognition</h2>
 <div class="two">
 <div class="card"><div class="date">2024, 2025</div><h3>IIT JAM Mathematics</h3><p style="color:var(--mut)">Qualified twice; <b>All-India Rank 73</b> in 2025.</p></div>
 <div class="card"><div class="date">2025</div><h3>IISc Bangalore</h3><p style="color:var(--mut)">Invited for Integrated PhD interview.</p></div>
 <div class="card"><div class="date">2025</div><h3>IISER Pune</h3><p style="color:var(--mut)">Cleared the written examination; invited for Integrated PhD interview.</p></div>
+<div class="card"><div class="date">2025</div><h3>CUET PG Mathematics</h3><p style="color:var(--mut)">Score: <b>117 / 300</b>.</p></div>
 <div class="card"><h3>Technical Tools</h3><div class="chips"><span class="chip mono">HTML</span><span class="chip mono">MS Excel</span><span class="chip mono">MS Word</span><span class="chip mono">MS PowerPoint</span></div>
 <h3 style="font-size:18px;margin-top:18px">Other Achievements</h3><ul class="l"><li><b>1st Position</b> — Diploma in Information Technology (1-year certified computer course, Jan 2021)</li><li><b>3rd Position with Medal</b> — Question-Answer competition, Nehru Yuva Kendra (Aug 2021)</li><li><b>State-level Scout &amp; Guide Certificate</b> (Feb 2023)</li></ul></div>
 </div></div></section>
+
+<style>
+.mv .mv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.mv .mv-card{background:linear-gradient(160deg,#1E293B,#0F172A);border:1px solid rgba(56,189,248,.2);border-radius:16px;padding:20px;color:#E2E8F0;box-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 36px rgba(2,6,23,.35);min-width:0}
+.mv .mv-card h3{font:600 21px 'Source Serif 4',Georgia,serif;margin:0 0 4px;color:#F8FAFC}
+.mv .mv-eq{font:12px 'JetBrains Mono',monospace;color:#FACC15;margin-bottom:12px}
+.mv canvas{display:block;width:100%;height:270px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid rgba(56,189,248,.14);touch-action:none}
+.mv .mv-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0;font:12px 'JetBrains Mono',monospace;color:#94A3B8}
+.mv .mv-ctl input[type=range]{accent-color:#38BDF8;width:140px}
+.mv .mv-ctl b{color:#38BDF8;font-weight:500;min-width:2ch;display:inline-block}
+.mv .mv-ctl button{font:500 12px 'JetBrains Mono',monospace;background:transparent;color:#CBD5E1;border:1px solid rgba(148,163,184,.35);border-radius:8px;padding:5px 11px;cursor:pointer;transition:all .2s}
+.mv .mv-ctl button:hover{border-color:#38BDF8;color:#38BDF8}
+.mv .mv-seg{display:inline-flex;gap:0}.mv .mv-seg button{border-radius:0}
+.mv .mv-seg button:first-child{border-radius:8px 0 0 8px}.mv .mv-seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.mv .mv-seg button.on{background:#38BDF8;border-color:#38BDF8;color:#0F172A}
+.mv .mv-card p{margin:0;font-size:14px;line-height:1.6;color:#94A3B8}
+@media print{.mv{display:none}}
+</style>
+
+<section id="visualizations" class="mv"><div class="wrap reveal">
+<div class="eyebrow">Mathematical Visualizations</div><h2>Interactive computational mathematics</h2>
+<div class="mv-grid">
+
+<article class="mv-card"><h3>Fourier Series &amp; Gibbs Phenomenon</h3><div class="mv-eq">f(θ) ≈ Σ bₙ sin(nθ)</div>
+<canvas id="mvF"></canvas>
+<div class="mv-ctl"><label>N = <b id="mvNv">5</b> <input id="mvN" type="range" min="1" max="20" value="5" aria-label="Number of harmonics"></label>
+<span class="mv-seg" id="mvFw"><button class="on" data-v="sq">Square</button><button data-v="sw">Sawtooth</button></span><button id="mvFp">Pause</button></div>
+<p>Any periodic function in L²([−π, π]) expands in an orthogonal basis of trigonometric modes, with the partial sums converging in the L² norm as more harmonics are added. At a jump discontinuity the partial sums overshoot by about 9% of the jump however large N becomes, the Gibbs phenomenon, which narrows but never vanishes.</p></article>
+
+<article class="mv-card"><h3>1D Wave &amp; Heat Equation Solver</h3><div class="mv-eq">∂ₜₜu = c²∂ₓₓu &nbsp;|&nbsp; ∂ₜu = α∂ₓₓu</div>
+<canvas id="mvP"></canvas>
+<div class="mv-ctl"><span class="mv-seg" id="mvPm"><button class="on" data-v="wave">Wave Equation</button><button data-v="heat">Heat Diffusion</button></span><button id="mvPr">Reset</button><span>click / drag on the canvas</span></div>
+<p>Both equations are discretized with central differences in space and leapfrog or forward-Euler steps in time on a mesh with Dirichlet ends. Stability is not automatic: the wave scheme needs the CFL condition cΔt/Δx ≤ 1 and the explicit heat scheme needs αΔt/Δx² ≤ ½, otherwise rounding errors grow without bound.</p></article>
+
+<article class="mv-card"><h3>ODE Phase Portrait</h3><div class="mv-eq">dy/dt = F(x, y)</div>
+<canvas id="mvK"></canvas>
+<div class="mv-ctl"><span class="mv-seg" id="mvKs"><button class="on" data-v="pend">Damped Pendulum</button><button data-v="vdp">Limit Cycle</button></span><span>click the plane to add a trajectory</span></div>
+<p>Plotting the vector field (ẋ, ẏ) = F(x, y) lets one read off equilibria, their stability and the stable and unstable manifolds from geometry alone. Trajectories then reveal long-time behavior, such as spiralling into a pendulum's rest state or settling onto the Van der Pol limit cycle, without any closed-form solution.</p></article>
+
+<article class="mv-card"><h3>Numerical Integration &amp; Convergence</h3><div class="mv-eq">I = ∫₀⁴ (2 + sin 2x + ½ cos 5x) dx</div>
+<canvas id="mvQ"></canvas>
+<div class="mv-ctl"><label>n = <b id="mvQv">8</b> <input id="mvQn" type="range" min="2" max="32" value="8" aria-label="Subintervals"></label>
+<span class="mv-seg" id="mvQs"><button class="on" data-v="trap">Trapezoidal</button><button data-v="simp">Simpson's Rule</button></span></div>
+<p>The composite trapezoidal rule has error O(h²), while Simpson's rule is O(h⁴) for smooth integrands, so halving h cuts the error roughly 4× versus 16×. On the log-scale inset the Simpson curve falls with a steeper slope, which is the order of accuracy made visible.</p></article>
+
+</div></div></section>
+
+<script>
+(function(){
+var TAU=Math.PI*2,list=[],last=performance.now(),MONO='11px "JetBrains Mono",monospace';
+function $(i){return document.getElementById(i)}
+function mk(id,fn){var c=$(id),x=c.getContext('2d'),o={c:c,x:x,w:300,h:270,vis:false,fn:fn};
+ function rs(){var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);if(!r.width)return;o.w=r.width;o.h=r.height;c.width=Math.round(o.w*d);c.height=Math.round(o.h*d);x.setTransform(d,0,0,d,0,0)}
+ if(window.ResizeObserver)new ResizeObserver(rs).observe(c);else addEventListener('resize',rs);rs();
+ new IntersectionObserver(function(e){o.vis=e[0].isIntersecting}).observe(c);list.push(o);return o}
+function grid(o){var x=o.x,i;x.clearRect(0,0,o.w,o.h);x.shadowBlur=0;x.strokeStyle='rgba(56,189,248,.07)';x.lineWidth=1;x.beginPath();
+ for(i=0;i<o.w;i+=32){x.moveTo(i+.5,0);x.lineTo(i+.5,o.h)}for(i=0;i<o.h;i+=32){x.moveTo(0,i+.5);x.lineTo(o.w,i+.5)}x.stroke()}
+function glow(x,col,b){x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=b}
+function txt(o,s,px,py,col){o.x.font=MONO;o.x.fillStyle=col||'#94A3B8';o.x.fillText(s,px,py)}
+function seg(id,cb){var b=$(id).querySelectorAll('button');b.forEach(function(k){k.onclick=function(){b.forEach(function(j){j.classList.remove('on')});k.classList.add('on');cb(k.dataset.v)}})}
+function loop(n){requestAnimationFrame(loop);var dt=Math.min((n-last)/1000,.05);last=n;list.forEach(function(o){if(o.vis)o.fn(o,dt)})}
+
+/* 1. Fourier epicycles */
+var F={N:5,t:'sq',play:true,th:0,h:[]};
+$('mvN').oninput=function(){F.N=+this.value;$('mvNv').textContent=this.value;F.h=[]};
+seg('mvFw',function(v){F.t=v;F.h=[]});
+$('mvFp').onclick=function(){F.play=!F.play;this.textContent=F.play?'Pause':'Play'};
+mk('mvF',function(o,dt){
+ var x=o.x,w=o.w,h=o.h,u=Math.min(h*.2,w*.07),cx=u*2.2,cy=h/2,x0=cx+u*2.7,L=430,sp=(w-x0-8)/L,px=cx,py=cy,i,n,c,r,a,nx,ny,mxv=-9;
+ if(F.play)F.th+=dt*1.1;
+ grid(o);x.lineWidth=1;
+ for(i=1;i<=F.N;i++){
+  if(F.t==='sq'){n=2*i-1;c=4/(Math.PI*n)}else{n=i;c=2/Math.PI*(i%2?1:-1)/n}
+  r=u*c;a=n*F.th;nx=px+r*Math.cos(a);ny=py-r*Math.sin(a);
+  x.strokeStyle='rgba(56,189,248,.35)';x.beginPath();x.arc(px,py,Math.abs(r),0,TAU);x.stroke();
+  x.strokeStyle='rgba(248,250,252,.75)';x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();px=nx;py=ny}
+ if(F.play){F.h.unshift((cy-py)/u);if(F.h.length>L)F.h.pop()}
+ x.setLineDash([4,5]);x.strokeStyle='rgba(250,204,21,.3)';x.beginPath();
+ x.moveTo(x0,cy-u);x.lineTo(w,cy-u);x.moveTo(x0,cy+u);x.lineTo(w,cy+u);x.moveTo(px,py);x.lineTo(x0,py);x.stroke();x.setLineDash([]);
+ x.strokeStyle='rgba(148,163,184,.3)';x.beginPath();x.moveTo(x0,cy);x.lineTo(w,cy);x.stroke();
+ glow(x,'#FACC15',10);x.lineWidth=2;x.beginPath();
+ for(i=0;i<F.h.length;i++){if(F.h[i]>mxv)mxv=F.h[i];var xx=x0+i*sp,yy=cy-F.h[i]*u;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}
+ x.stroke();x.fillStyle='#FACC15';x.beginPath();x.arc(px,py,3.5,0,TAU);x.fill();x.shadowBlur=0;
+ txt(o,'N = '+F.N+' · '+(F.t==='sq'?'odd n ≤ '+(2*F.N-1):'n ≤ '+F.N),10,18,'#38BDF8');
+ txt(o,'peak '+(mxv>-9?mxv.toFixed(3):'—')+' · Gibbs limit 1.179',10,34)});
+
+/* 2. 1D PDE solver */
+var M=160,P={m:'wave',u:null,p:null,q:null,d:false};
+function pinit(){var i,g;P.u=new Float64Array(M+1);P.p=new Float64Array(M+1);P.q=new Float64Array(M+1);
+ for(i=1;i<M;i++){g=Math.exp(-Math.pow((i-M*.35)/(M*.05),2));P.u[i]=P.p[i]=P.m==='wave'?g:g*.9}}
+pinit();
+seg('mvPm',function(v){P.m=v;pinit()});$('mvPr').onclick=pinit;
+var pc=$('mvP');
+function pk(e){var r=pc.getBoundingClientRect(),i=Math.round((e.clientX-r.left)/r.width*M),k,j,g,t;
+ t=Math.max(-1.3,Math.min(1.3,(r.height/2-(e.clientY-r.top))/(r.height*.38)));
+ for(k=-7;k<=7;k++){j=i+k;if(j<1||j>M-1)continue;g=Math.exp(-k*k/14);
+  if(P.m==='wave')P.u[j]=P.p[j]=P.u[j]*(1-g)+t*g;else P.u[j]=Math.min(1.4,P.u[j]+.12*g)}}
+pc.addEventListener('pointerdown',function(e){P.d=true;pc.setPointerCapture(e.pointerId);pk(e)});
+pc.addEventListener('pointermove',function(e){if(P.d)pk(e)});
+['pointerup','pointercancel'].forEach(function(n){pc.addEventListener(n,function(){P.d=false})});
+function pstep(){var i,u=P.u,p=P.p,q=P.q,t;
+ if(P.m==='wave'){for(i=1;i<M;i++)q[i]=(2*u[i]-p[i]+.49*(u[i+1]-2*u[i]+u[i-1]))*.9998;q[0]=q[M]=0;t=p;P.p=u;P.u=q;P.q=t}
+ else{for(i=1;i<M;i++)q[i]=u[i]+.4*(u[i+1]-2*u[i]+u[i-1]);q[0]=q[M]=0;t=u;P.u=q;P.q=t}}
+mk('mvP',function(o){
+ var x=o.x,w=o.w,h=o.h,i,wave=P.m==='wave',base=wave?h/2:h*.88,k=wave?h*.38:h*.65,s;
+ grid(o);for(i=0;i<(wave?2:6);i++)pstep();
+ x.strokeStyle='rgba(148,163,184,.35)';x.beginPath();x.moveTo(0,base);x.lineTo(w,base);x.stroke();
+ x.beginPath();for(i=0;i<=M;i++){var xx=i/M*w,yy=base-P.u[i]*k;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}
+ if(!wave){x.save();x.lineTo(w,base);x.lineTo(0,base);var g=x.createLinearGradient(0,base-k,0,base);g.addColorStop(0,'rgba(250,204,21,.35)');g.addColorStop(1,'rgba(56,189,248,.03)');x.fillStyle=g;x.fill();x.restore();
+  x.beginPath();for(i=0;i<=M;i++){xx=i/M*w;yy=base-P.u[i]*k;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}}
+ glow(x,wave?'#38BDF8':'#FACC15',10);x.lineWidth=2;x.stroke();x.shadowBlur=0;
+ x.fillStyle='#FACC15';[0,w].forEach(function(bx){x.beginPath();x.arc(bx,base,3.5,0,TAU);x.fill()});
+ txt(o,wave?'∂ₜₜu = c²∂ₓₓu · (cΔt/Δx)² = 0.49 ≤ 1':'∂ₜu = α∂ₓₓu · αΔt/Δx² = 0.40 ≤ ½',10,18,'#38BDF8');
+ txt(o,'u(0,t) = u(L,t) = 0 · '+M+' cells',10,34)});
+
+/* 3. Phase portrait */
+var S={pend:{X:6.8,Y:3.8,f:function(x,y){return[y,-Math.sin(x)-.25*y]},l:'x′ = y,  y′ = −sin x − 0.25y'},
+ vdp:{X:4,Y:4,f:function(x,y){return[y,1.5*(1-x*x)*y-x]},l:'x′ = y,  y′ = 1.5(1−x²)y − x'}},K={s:'pend',tr:[]};
+function spawn(x,y){K.tr.push({x:x,y:y,p:[[x,y]],a:0});if(K.tr.length>40)K.tr.shift()}
+function rnd(){var s=S[K.s];spawn((Math.random()*2-1)*s.X*.95,(Math.random()*2-1)*s.Y*.95)}
+function seed(){K.tr=[];for(var i=0;i<14;i++)rnd()}
+function rk(f,x,y,h){var a=f(x,y),b=f(x+h/2*a[0],y+h/2*a[1]),c=f(x+h/2*b[0],y+h/2*b[1]),d=f(x+h*c[0],y+h*c[1]);
+ return[x+h/6*(a[0]+2*b[0]+2*c[0]+d[0]),y+h/6*(a[1]+2*b[1]+2*c[1]+d[1])]}
+seed();seg('mvKs',function(v){K.s=v;seed()});
+var ko=mk('mvK',function(o){
+ var x=o.x,w=o.w,h=o.h,s=S[K.s],i,j,t,p,n,gx,gy,fv,dx,dy,l,keep=[];
+ grid(o);
+ x.strokeStyle='rgba(148,163,184,.3)';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke();
+ x.strokeStyle='rgba(56,189,248,.3)';x.lineWidth=1;x.beginPath();
+ for(gx=14;gx<w;gx+=28)for(gy=14;gy<h;gy+=28){
+  fv=s.f((gx/w*2-1)*s.X,(1-gy/h*2)*s.Y);dx=fv[0]*w/(2*s.X);dy=-fv[1]*h/(2*s.Y);l=Math.sqrt(dx*dx+dy*dy)||1;dx=dx/l*7;dy=dy/l*7;
+  x.moveTo(gx-dx,gy-dy);x.lineTo(gx+dx,gy+dy)}
+ x.stroke();
+ K.tr.forEach(function(t){
+  for(i=0;i<2;i++){p=rk(s.f,t.x,t.y,.05);t.x=p[0];t.y=p[1];t.p.push(p);if(t.p.length>200)t.p.shift();t.a++}
+  if(Math.abs(t.x)<s.X*1.15&&Math.abs(t.y)<s.Y*1.3&&t.a<900)keep.push(t)});
+ K.tr=keep;while(K.tr.length<10)rnd();
+ function sx(v){return(v+s.X)/(2*s.X)*w}function sy(v){return(s.Y-v)/(2*s.Y)*h}
+ x.lineWidth=1.6;x.shadowColor='#38BDF8';x.shadowBlur=5;
+ K.tr.forEach(function(t){n=t.p.length;
+  for(j=0;j<4;j++){x.strokeStyle='rgba(56,189,248,'+(.15+.25*j)+')';x.beginPath();
+   for(i=Math.floor(n*j/4);i<=Math.min(n-1,Math.floor(n*(j+1)/4));i++){i===Math.floor(n*j/4)?x.moveTo(sx(t.p[i][0]),sy(t.p[i][1])):x.lineTo(sx(t.p[i][0]),sy(t.p[i][1]))}
+   x.stroke()}});
+ x.fillStyle='#FACC15';x.shadowColor='#FACC15';x.shadowBlur=10;
+ K.tr.forEach(function(t){x.beginPath();x.arc(sx(t.x),sy(t.y),3,0,TAU);x.fill()});x.shadowBlur=0;
+ txt(o,s.l,10,18,'#38BDF8');txt(o,'x →',w-34,h/2-6);txt(o,'y',w/2+6,14)});
+ko.c.addEventListener('pointerdown',function(e){var r=ko.c.getBoundingClientRect(),s=S[K.s];
+ spawn(((e.clientX-r.left)/r.width*2-1)*s.X,(1-(e.clientY-r.top)/r.height*2)*s.Y)});
+
+/* 4. Quadrature */
+var Q={n:8,r:'trap'},A=0,B=4,EX=8+(1-Math.cos(8))/2+Math.sin(20)/10,fq=function(x){return 2+Math.sin(2*x)+.5*Math.cos(5*x)};
+function ap(r,n){var h=(B-A)/n,s,i;
+ if(r==='trap'){s=(fq(A)+fq(B))/2;for(i=1;i<n;i++)s+=fq(A+i*h);return s*h}
+ s=fq(A)+fq(B);for(i=1;i<n;i++)s+=fq(A+i*h)*(i%2?4:2);return s*h/3}
+var ER={trap:[],simp:[]};for(var nn=2;nn<=32;nn+=2){ER.trap.push(Math.abs(EX-ap('trap',nn)));ER.simp.push(Math.abs(EX-ap('simp',nn)))}
+$('mvQn').oninput=function(){Q.n=+this.value;$('mvQv').textContent=Q.n%2&&Q.r==='simp'?Q.n+' (→ '+(Q.n-1)+')':Q.n};
+seg('mvQs',function(v){Q.r=v;$('mvQn').oninput.call($('mvQn'))});
+mk('mvQ',function(o){
+ var x=o.x,w=o.w,h=o.h,simp=Q.r==='simp',n=simp&&Q.n%2?Q.n-1:Q.n,hh=(B-A)/n,ins=w>560,l=12,t=64,b=22,pw=w-l-(ins?170:12),i,k,xs,X0,X1,X2,P0,P1,P2,tt;
+ function xx(v){return l+(v-A)/(B-A)*pw}function yy(v){return h-b-v/3.8*(h-t-b)}
+ grid(o);x.lineWidth=1.4;
+ x.fillStyle='rgba(250,204,21,.16)';glow(x,'rgba(250,204,21,.85)',6);
+ if(!simp){for(i=0;i<n;i++){X0=A+i*hh;X1=X0+hh;x.beginPath();x.moveTo(xx(X0),yy(0));x.lineTo(xx(X0),yy(fq(X0)));x.lineTo(xx(X1),yy(fq(X1)));x.lineTo(xx(X1),yy(0));x.closePath();x.fill();x.stroke()}}
+ else{for(i=0;i<n;i+=2){X0=A+i*hh;X1=X0+hh;X2=X1+hh;P0=fq(X0);P1=fq(X1);P2=fq(X2);
+  x.beginPath();x.moveTo(xx(X0),yy(0));
+  for(k=0;k<=16;k++){tt=-1+k/8;xs=X1+tt*hh;x.lineTo(xx(xs),yy(P1+(P2-P0)/2*tt+(P0-2*P1+P2)/2*tt*tt))}
+  x.lineTo(xx(X2),yy(0));x.closePath();x.fill();x.stroke()}}
+ glow(x,'#38BDF8',10);x.lineWidth=2;x.beginPath();
+ for(i=0;i<=200;i++){xs=A+(B-A)*i/200;i?x.lineTo(xx(xs),yy(fq(xs))):x.moveTo(xx(xs),yy(fq(xs)))}x.stroke();x.shadowBlur=0;
+ x.strokeStyle='rgba(148,163,184,.4)';x.beginPath();x.moveTo(l,yy(0));x.lineTo(l+pw,yy(0));x.stroke();
+ var In=ap(Q.r,n),er=Math.abs(EX-In);
+ txt(o,(simp?'Simpson':'Trapezoid')+' · n = '+n+' · h = '+hh.toFixed(3)+' · O(h'+(simp?'⁴':'²')+')',10,16,'#38BDF8');
+ txt(o,'Iₙ = '+In.toFixed(8),10,32,'#E2E8F0');txt(o,'|I − Iₙ| = '+er.toExponential(2),10,48,'#FACC15');
+ if(ins){var ix=w-148,iy=t,iw=136,ih=h-t-b;
+  x.strokeStyle='rgba(56,189,248,.25)';x.strokeRect(ix,iy,iw,ih);
+  txt(o,'log₁₀ error vs n',ix+4,iy-6);
+  ['trap','simp'].forEach(function(r){x.strokeStyle=r==='trap'?'#38BDF8':'#FACC15';x.lineWidth=1.5;x.beginPath();
+   ER[r].forEach(function(e,j){var px=ix+(Math.log(2*(j+1))/Math.LN2-1)/4*iw,lg=Math.max(-9,Math.min(1,Math.log(e+1e-30)/Math.LN10)),py=iy+(1-(lg+9)/10)*ih;j?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});
+  var cxn=ix+(Math.log(n)/Math.LN2-1)/4*iw;x.setLineDash([3,3]);x.strokeStyle='rgba(248,250,252,.6)';x.beginPath();x.moveTo(cxn,iy);x.lineTo(cxn,iy+ih);x.stroke();x.setLineDash([]);
+  txt(o,'trap',ix+4,iy+ih-6,'#38BDF8');txt(o,'simp',ix+iw-34,iy+ih-6,'#FACC15')}});
+
+requestAnimationFrame(loop);
+})();
+</script>
 
 <section id="contact" style="background:var(--bg2)"><div class="wrap reveal"><div class="eyebrow">Contact</div><h2>Get in touch</h2>
 <div class="two"><div class="card"><h3 style="font-size:28px">Prince</h3>
@@ -177,5 +377,11 @@ var dx=x-mx,dy=yb-my,d2=dx*dx+dy*dy;u+=Math.exp(-d2/9000)*-22*Math.cos(Math.sqrt
 var y=yb+u;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
 ctx.strokeStyle='rgba(56,189,248,'+(.1+.28*j/rows)+')';ctx.lineWidth=1;ctx.stroke()}}
 draw();
+/* scroll-linked function curve + progress bar */
+var pg=document.getElementById('prog'),cu=document.getElementById('cp0'),dot=document.getElementById('cdot'),L=0,tk=0;
+try{L=cu.getTotalLength();cu.style.strokeDasharray=L}catch(e){}
+function sc(){tk=0;var m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;pg.style.transform='scaleX('+p+')';
+if(L){cu.style.strokeDashoffset=L*(1-p);var q=cu.getPointAtLength(L*p);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)}}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(sc)}},{passive:true});addEventListener('resize',sc);sc();
 })();
 </script></body></html>
