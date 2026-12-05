@@ -4,49 +4,29 @@
 <title>Prince — M.Sc. Mathematics, IIT Bombay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
-<div class="pic">P<img src="WhatsApp Image 2026-11-22 at 10.23.02 PM.jpeg" alt="Portrait of Prince" onerror="this.remove()"></div>
+<div class="left-corner-photo">
+  <img src="WhatsApp Image 2026-11-22 at 10.23.02 PM.jpeg" alt="Prince">
+</div>
 <style>
-.portrait svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  animation: spin 60s linear infinite;
-}
-
-.pic {
-  position: absolute;
-  inset: 13%;
-  z-index: 2;
+  .left-corner-photo {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 9999;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(135deg, #1E293B, #0F172A);
-  border: 2.5px solid rgba(56, 189, 248, 0.75);
-  box-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
-  display: grid;
-  place-items: center;
-  font: 700 72px 'Source Serif 4', serif;
-  color: #38BDF8;
+  border: 2.5px solid #38BDF8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-.pic img {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: block;
+.left-corner-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-}
-
-.tag {
-  z-index: 4;
-}
-.portrait:hover .pic img {
-  transform: scale(1.05);
+  display: block;
 }
 :root{--bg:#F8FAFC;--bg2:#EEF2F7;--ink:#0F172A;--mut:#475569;--card:rgba(255,255,255,.7);--line:rgba(15,23,42,.12);--acc:#0284C7;--hero:#0F172A;--heroink:#F8FAFC;--grid:rgba(2,132,199,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F172A;--bg2:#1E293B;--ink:#F8FAFC;--mut:#94A3B8;--card:rgba(30,41,59,.6);--line:rgba(248,250,252,.12);--acc:#38BDF8;--grid:rgba(56,189,248,.07)}}
